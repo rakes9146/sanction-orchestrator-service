@@ -1,0 +1,14 @@
+# Orchestrator: maps rule ids and AI flags to floors and minimum review levels. PROPOSED; see shared-contracts section 8.
+floors:
+  G-01: { min_level: L3, triggers: [S1-R01, S1-R04, S1-R06, S1-R07] }
+  G-02: { min_level: L3, triggers: [S1-R02, S1-R03] }
+  G-03: { min_level: L2, triggers: [S2-R04] }
+  G-04: { min_level: L2, triggers: [S2-R09, S1-R05, L1-07] }
+  G-05: { min_level: L3, triggers: [PA-03, L1-09] }
+  G-06: { min_level: L2, triggers: [AI_OUTPUT_INVALID, CLAUSE_NOT_FOUND] }
+  G-07: { min_level: L3, triggers: [AI_UNAVAILABLE, AI_TIMEOUT, SCREENING_INCOMPLETE, RESCREEN_TIMEOUT] }
+  G-08: { min_level: L3, triggers: [AI_KILL_SWITCH] }
+  G-09: { min_level: L3, triggers: [LOCATION_LABEL_CONFLICT] }
+  G-11: { min_level: L2, triggers: [S2-R05, S2-R07, S2-R08, L1-06-DUAL-USE] }
+qa: { floor: G-10, percent: 10, holds_payment: false }
+levels: { L2: "AI L2 must run; AI may not auto-clear unless routing.ai-l2-may-clear-floor-l2", L3: "human officer" }

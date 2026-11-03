@@ -1,0 +1,53 @@
+{
+  "event_id": "01a14afe-b382-79e1-8ebc-9c684fd7ef55",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01M55FXCW18T2RDMAPEA1V0KSD",
+  "causation_id": null,
+  "payment_id": "pay_01M55FXCW18T2RDMAPEA1V0KSD",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T17:52:48.514Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-394bc4ee3c7ab02d14bc67fd0d2b0973-14f294afe8031ca1-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "FICTN26290000001",
+    "format": "NEFT",
+    "format_version": "POC-NEFT-1.0",
+    "channel": "DOMESTIC",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "13200.00",
+      "currency": "INR"
+    },
+    "content_type": "application/json",
+    "raw_message": {
+      "message_type": "N06",
+      "utr": "FICTN26290000001",
+      "transaction_date": "2026-10-17",
+      "amount": "13200.00",
+      "currency": "INR",
+      "sender": {
+        "ifsc": "FICT0001001",
+        "account_type": "10",
+        "account_number": "900000001001",
+        "name": "Ravi Kumar",
+        "address": "14 Hill Road, Bandra West, Mumbai, Maharashtra 400050, IN"
+      },
+      "beneficiary": {
+        "ifsc": "ZZBK0000101",
+        "account_type": "10",
+        "account_number": "900000001002",
+        "name": "Ananya Deshpande",
+        "address": "7 Prabhat Road, Pune, Maharashtra 411004, IN"
+      },
+      "remittance_info": "Invoice INV-1758 consulting fees"
+    },
+    "batch_id": "bat_01M55FXCTZHA4FSYR56D58QGT3",
+    "synthetic": true,
+    "simplified": true
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "event_id": "01a14afe-c001-79e1-8ebc-aaaaaaaa0002",
+  "event_type": "ScreeningRequested",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "causation_id": "019a3f5e-2c10-7a01-8b10-000000000002",
+  "payment_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "screening_request_id": "req_01K7RQ8Y4A3C5D7F1H2J4K6M8N",
+  "producer": "sanction-orchestrator@1.0.0",
+  "timestamp": "2026-10-17T17:52:50.100Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-394bc4ee3c7ab02d14bc67fd0d2b0973-14f294afe8031ca1-01"
+  },
+  "payload": {
+    "request_kind": "INITIAL",
+    "reply_topic": "screening.result.v1",
+    "source_system": "MOCK",
+    "txn_ref": "FICTN26290000002",
+    "format": "NEFT",
+    "timeout_ms": 150,
+    "parsed_message": {
+      "format": "NEFT",
+      "message_id": "FICTN26290000002",
+      "value_date": "2026-10-17",
+      "amount": {
+        "value": "48500.00",
+        "currency": "INR"
+      },
+      "channel": "DOMESTIC",
+      "direction": "OUTWARD",
+      "parties": [
+        {
+          "role": "DEBTOR",
+          "name": "Ravi Kumar",
+          "account": "900000001001",
+          "address": {
+            "lines": [
+              "14 Hill Road, Bandra West"
+            ],
+            "city": "Mumbai",
+            "region": "Maharashtra",
+            "postal_code": "400050",
+            "country": "IN"
+          },
+          "identifiers": []
+        },
+        {
+          "role": "CREDITOR",
+          "name": "Mohd Abdul Hafiz",
+          "account": "900000005001",
+          "address": {
+            "lines": [
+              "Plot 42, Road No 12, Banjara Hills"
+            ],
+            "city": "Hyderabad",
+            "region": "Telangana",
+            "postal_code": "500034",
+            "country": "IN"
+          },
+          "identifiers": []
+        }
+      ],
+      "agents": [
+        {
+          "role": "DEBTOR_AGENT",
+          "scheme": "IFSC",
+          "id": "FICT0001001",
+          "country": "IN"
+        },
+        {
+          "role": "CREDITOR_AGENT",
+          "scheme": "IFSC",
+          "id": "FICT0002002",
+          "country": "IN"
+        }
+      ],
+      "free_text": [
+        {
+          "field_id": "f9",
+          "path": "remittance_info",
+          "value": "Payment for consulting fees September 2026"
+        }
+      ],
+      "absent_roles": [
+        "ULTIMATE_DEBTOR",
+        "ULTIMATE_CREDITOR",
+        "INITIATING_PARTY",
+        "INTERMEDIARY_1"
+      ],
+      "screenable_fields": [
+        {
+          "field_id": "f1",
+          "path": "sender.name",
+          "kind": "NAME",
+          "role": "DEBTOR",
+          "value": "Ravi Kumar"
+        },
+        {
+          "field_id": "f2",
+          "path": "sender.address",
+          "kind": "ADDRESS",
+          "role": "DEBTOR",
+          "value": "14 Hill Road, Bandra West, Mumbai, Maharashtra 400050, IN"
+        },
+        {
+          "field_id": "f3",
+          "path": "beneficiary.name",
+          "kind": "NAME",
+          "role": "CREDITOR",
+          "value": "Mohd Abdul Hafiz"
+        },
+        {
+          "field_id": "f4",
+          "path": "beneficiary.address",
+          "kind": "ADDRESS",
+          "role": "CREDITOR",
+          "value": "Plot 42, Road No 12, Banjara Hills, Hyderabad, Telangana 500034, IN"
+        },
+        {
+          "field_id": "f5",
+          "path": "sender.ifsc",
+          "kind": "IFSC",
+          "role": "DEBTOR_AGENT",
+          "value": "FICT0001001"
+        },
+        {
+          "field_id": "f6",
+          "path": "beneficiary.ifsc",
+          "kind": "IFSC",
+          "role": "CREDITOR_AGENT",
+          "value": "FICT0002002"
+        },
+        {
+          "field_id": "f7",
+          "path": "sender.account",
+          "kind": "ACCOUNT",
+          "role": "DEBTOR",
+          "value": "900000001001"
+        },
+        {
+          "field_id": "f8",
+          "path": "beneficiary.account",
+          "kind": "ACCOUNT",
+          "role": "CREDITOR",
+          "value": "900000005001"
+        },
+        {
+          "field_id": "f9",
+          "path": "remittance_info",
+          "kind": "FREE_TEXT",
+          "role": "REMITTANCE",
+          "value": "Payment for consulting fees September 2026"
+        }
+      ]
+    }
+  }
+}

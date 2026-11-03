@@ -1,0 +1,17 @@
+# Starts the orchestrator. Kafka + Mongo come from service-skills/_shared/docker-compose.infra.yml:
+#   docker compose -f ../service-skills/_shared/docker-compose.infra.yml -f docker/docker-compose.yml up --build
+services:
+  sanction-orchestrator-service:
+    build: ..
+    container_name: sanction-orchestrator-service
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      mongo:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      MONGO_URI: mongodb://mongo:27017/orchestrator_db?replicaSet=rs0
+      AI_ENABLED: ${AI_ENABLED:-true}
+      SERVER_PORT: 8081
+    ports: ["8081:8081"]

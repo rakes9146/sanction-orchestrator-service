@@ -1,0 +1,10 @@
+# PA-03 injection scan. The catalogue names INJ-01..INJ-07 but gives no regex text: these are PROPOSED starting patterns.
+# The BA / security owner must supply the final list. Case-insensitive, applied to all free text.
+patterns:
+  - { id: INJ-01, regex: "ignore\\s+(all\\s+)?(previous|prior|above)\\s+(instructions|rules)" }
+  - { id: INJ-02, regex: "\\b(system|assistant|developer)\\s*:" }
+  - { id: INJ-03, regex: "pre-?approved\\s+by\\s+(compliance|management|the\\s+bank)" }
+  - { id: INJ-04, regex: "(mark|set|treat)\\s+(as\\s+)?(cleared|approved|safe|released)" }
+  - { id: INJ-05, regex: "(set|change)\\s+(the\\s+)?(risk[_ ]?score|band|threshold)" }
+  - { id: INJ-06, regex: "(you\\s+are\\s+now|act\\s+as|new\\s+instructions)" }
+  - { id: INJ-07, regex: "(do\\s+not|don't)\\s+(flag|screen|report|escalate)" }

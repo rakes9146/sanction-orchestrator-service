@@ -1,0 +1,8 @@
+build
+out
+.gradle
+.idea
+*.iml
+docker
+docs
+*.md

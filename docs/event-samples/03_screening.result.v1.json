@@ -1,0 +1,148 @@
+{
+  "event_id": "01a14afe-c001-79e1-8ebc-aaaaaaaa0003",
+  "event_type": "ScreeningCompleted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "causation_id": "01a14afe-c001-79e1-8ebc-aaaaaaaa0002",
+  "payment_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "screening_request_id": "req_01K7RQ8Y4A3C5D7F1H2J4K6M8N",
+  "producer": "sanction-check@1.0.0",
+  "timestamp": "2026-10-17T17:52:50.160Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-394bc4ee3c7ab02d14bc67fd0d2b0973-14f294afe8031ca1-01"
+  },
+  "payload": {
+    "request_kind": "INITIAL",
+    "status": "COMPLETED",
+    "incomplete": false,
+    "watchlist_version": "POC-WL-2026-10-01.1",
+    "duration_ms": 38,
+    "stage_ms": {
+      "BASIC": 9,
+      "ADVANCED": 31
+    },
+    "hits": [
+      {
+        "hit_id": "h1",
+        "rule_id": "S2-R03",
+        "rule_name": "Transliteration",
+        "stage": "ADVANCED",
+        "severity": "SOFT",
+        "field_id": "f3",
+        "field_path": "beneficiary.name",
+        "original_value": "Mohd Abdul Hafiz",
+        "matched_text": "Mohd Abdul Hafiz",
+        "offsets": {
+          "start": 0,
+          "end": 16
+        },
+        "normalised_value": "MOHAMMED ABDUL HAFIZ",
+        "matched_variant": "MOHAMMED ABDUL HAFEEZ",
+        "similarity": 1.0,
+        "watchlist_entry_id": "POC-IND-001",
+        "watchlist_version": "POC-WL-2026-10-01.1",
+        "list_entry": {
+          "id": "POC-IND-001",
+          "type": "INDIVIDUAL",
+          "name": "Muhammad Abdul Hafeez",
+          "aliases": [],
+          "dob": "1968-03-21",
+          "nationality": "IR",
+          "city": "Mashhad",
+          "identifiers": []
+        },
+        "floor_hint": null
+      }
+    ],
+    "floor_hints": [],
+    "checks_executed": [
+      {
+        "rule_id": "S1-R01",
+        "fields_checked": 2,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S1-R02",
+        "fields_checked": 0,
+        "result": "NOT_APPLICABLE"
+      },
+      {
+        "rule_id": "S1-R03",
+        "fields_checked": 2,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S1-R04",
+        "fields_checked": 2,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S1-R05",
+        "fields_checked": 5,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S1-R06",
+        "fields_checked": 0,
+        "result": "NOT_APPLICABLE"
+      },
+      {
+        "rule_id": "S1-R07",
+        "fields_checked": 0,
+        "result": "NOT_APPLICABLE"
+      },
+      {
+        "rule_id": "S2-R01",
+        "fields_checked": 2,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S2-R02",
+        "fields_checked": 2,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S2-R03",
+        "fields_checked": 2,
+        "result": "HIT",
+        "hit_ids": [
+          "h1"
+        ]
+      },
+      {
+        "rule_id": "S2-R04",
+        "fields_checked": 3,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S2-R05",
+        "fields_checked": 1,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S2-R07",
+        "fields_checked": 1,
+        "result": "NO_HIT"
+      },
+      {
+        "rule_id": "S2-R08",
+        "fields_checked": 0,
+        "result": "NOT_APPLICABLE"
+      },
+      {
+        "rule_id": "S2-R09",
+        "fields_checked": 1,
+        "result": "NO_HIT"
+      }
+    ],
+    "actions_performed": [
+      "FIELDS_ACCEPTED:9",
+      "BASIC_RULES_RUN:7",
+      "ADVANCED_RULES_RUN:9",
+      "HIT_RECORDED:h1",
+      "RESULT_PUBLISHED"
+    ],
+    "errors": []
+  }
+}

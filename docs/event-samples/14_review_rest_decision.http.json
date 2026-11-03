@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/review/cases/case_01K7RQ8Y9D6F8H1K3M5N7Q9S2V/decisions",
+    "headers": {
+      "Authorization": "Bearer <jwt with roles=[L3_OFFICER]>",
+      "Idempotency-Key": "7c1e5c1a-52f4-4a67-bf0a-0a3e0f7a9d11",
+      "If-Match": "\"6\"",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "decision": "REQUEST_INFO",
+      "reason": "Goods route unclear; request transport documents.",
+      "rfi_text": "Please provide the commercial invoice and bill of lading for container 4021."
+    }
+  },
+  "response_202": {
+    "decision_id": "dec_01K7RQ91E7G9J2L4N6P8R1T3W5",
+    "case_id": "case_01K7RQ8Y9D6F8H1K3M5N7Q9S2V",
+    "status": "PENDING_PUBLICATION"
+  },
+  "status_poll": {
+    "method": "GET",
+    "path": "/api/v1/review/cases/case_01K7RQ8Y9D6F8H1K3M5N7Q9S2V/decisions/dec_01K7RQ91E7G9J2L4N6P8R1T3W5",
+    "progress": [
+      "PENDING_PUBLICATION",
+      "PENDING_PROCESSING",
+      "APPLIED | NOT_APPLIED (with reason)"
+    ]
+  }
+}

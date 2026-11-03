@@ -1,0 +1,69 @@
+{
+  "event_id": "01a14afe-c002-79e1-8ebc-bbbbbbbb0002",
+  "event_type": "ReviewRequested",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NSH4D",
+  "causation_id": "01a14afe-c002-79e1-8ebc-bbbbbbbb0001",
+  "payment_id": "pay_01K7RQ8X2M00000000003NSH4D",
+  "screening_request_id": "req_01K7RQ8Y6C5E7G9J3L4M6P8R1T",
+  "producer": "sanction-orchestrator@1.0.0",
+  "timestamp": "2026-10-17T17:53:01.200Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-394bc4ee3c7ab02d14bc67fd0d2b0973-14f294afe8031ca1-01"
+  },
+  "payload": {
+    "case_id": "case_01K7RQ8Y9D6F8H1K3M5N7Q9S2V",
+    "tier": "L3",
+    "priority": "NORMAL",
+    "payment_version": 6,
+    "source_system": "MOCK",
+    "txn_ref": "MT26101700000008",
+    "format": "MT103",
+    "amount": {
+      "value": "18450.00",
+      "currency": "USD"
+    },
+    "parties": {
+      "debtor": "GLOBAL TRADING CORP",
+      "creditor": "AL-SAFA FREIGHT FORWARDERS FZE"
+    },
+    "reasons": [
+      {
+        "code": "G-03",
+        "text": "Location word TEHRAN found in Field 70 (S2-R04)"
+      }
+    ],
+    "screening_outcome": "POTENTIAL_MATCH",
+    "floors": [
+      "G-03"
+    ],
+    "alert_score": 0.3,
+    "ai_summary_ref": "ai.review.result event 01a14afe-c002-79e1-8ebc-bbbbbbbb0001",
+    "case_pack": {
+      "summary": "Tehran Street in Dubai appears as a routing hub in Field 70. No listed party, BIC or country.",
+      "recommendation": "RECOMMEND_RFI",
+      "cited_clauses": [
+        {
+          "clause_id": "SCP-6.2",
+          "text": "(synthetic) A place word that is part of a street name is not by itself a sanctioned location."
+        },
+        {
+          "clause_id": "SCP-6.3",
+          "text": "(synthetic) Where the goods route is unclear, request transport documents."
+        }
+      ],
+      "draft_rfi": "Please provide the commercial invoice and bill of lading for container 4021.",
+      "draft_notice": null
+    },
+    "hits": [
+      {
+        "rule_id": "S2-R04",
+        "field_path": "70",
+        "matched_text": "TEHRAN",
+        "watchlist_entry_id": "GAZ-CITY-TEHRAN"
+      }
+    ],
+    "due_at": "2026-10-18T17:53:01.000Z"
+  }
+}

@@ -1,0 +1,50 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: sanction-orchestrator-service
+  mongodb:
+    uri: ${MONGO_URI:mongodb://localhost:27017/orchestrator_db?replicaSet=rs0&directConnection=true}
+  data:
+    mongodb:
+      auto-index-creation: true
+
+orchestrator:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    security: ${KAFKA_SECURITY:PLAINTEXT}
+  retry:
+    attempts: 3          # total send attempts, fixed backoff, same event_id each time
+    backoff-ms: 500
+  timeouts:
+    screening-ms: ${SCREENING_TIMEOUT_MS:2000}
+    ai-ms: ${AI_TIMEOUT_MS:45000}
+    resend-once: true
+  routing:
+    ai-l2-may-clear-floor-l2: ${AI_L2_MAY_CLEAR_FLOOR_L2:false}   # policy SCP-8.1 / 8.2 unresolved
+    rfi-days: ${RFI_DAYS:5}
+    l3-due-hours: ${L3_DUE_HOURS:24}
+  ai:
+    enabled: ${AI_ENABLED:true}                                  # false = kill switch (floor G-08)
+  status:
+    publish-mode: ${STATUS_PUBLISH_MODE:ALL_TRANSITIONS}         # or FINAL_ONLY
+  screening:
+    window-ms: 150
+  consumer-concurrency: ${CONSUMER_CONCURRENCY:3}
+  outbox-poll-ms: ${OUTBOX_POLL_MS:100}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  structured:
+    format:
+      console: ecs

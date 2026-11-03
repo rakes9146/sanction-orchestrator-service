@@ -1,0 +1,50 @@
+[
+ {
+  "format": "NEFT",
+  "enabled": true,
+  "parser_bean": "neftParser",
+  "content_type": "application/json",
+  "format_version": "POC-NEFT-1.0",
+  "mandatory_roles": [
+   "DEBTOR",
+   "CREDITOR",
+   "DEBTOR_AGENT",
+   "CREDITOR_AGENT"
+  ]
+ },
+ {
+  "format": "RTGS",
+  "enabled": true,
+  "parser_bean": "rtgsParser",
+  "content_type": "application/json",
+  "format_version": "POC-RTGS-1.0",
+  "mandatory_roles": [
+   "DEBTOR",
+   "CREDITOR",
+   "DEBTOR_AGENT",
+   "CREDITOR_AGENT"
+  ]
+ },
+ {
+  "format": "MT103",
+  "enabled": true,
+  "parser_bean": "mt103Parser",
+  "content_type": "text/x-swift-mt",
+  "format_version": "POC-MT103-1.0",
+  "mandatory_roles": [
+   "DEBTOR",
+   "CREDITOR"
+  ]
+ },
+ {
+  "format": "PACS008",
+  "enabled": true,
+  "parser_bean": "pacs008Parser",
+  "content_type": "application/xml",
+  "format_version": "pacs.008.001.08",
+  "mandatory_roles": [
+   "DEBTOR",
+   "CREDITOR"
+  ]
+ }
+]

@@ -1,0 +1,35 @@
+{
+  "event_id": "01a14afe-c001-79e1-8ebc-aaaaaaaa0006",
+  "event_type": "AuditEventRecorded",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "causation_id": "01a14afe-c001-79e1-8ebc-aaaaaaaa0005",
+  "payment_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "screening_request_id": "req_01K7RQ8Y4A3C5D7F1H2J4K6M8N",
+  "producer": "sanction-orchestrator@1.0.0",
+  "timestamp": "2026-10-17T17:52:53.150Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-394bc4ee3c7ab02d14bc67fd0d2b0973-14f294afe8031ca1-01"
+  },
+  "payload": {
+    "audit_event_id": "aud_01K7RQ8Y8B1C2D3E4F5G6H7J8K",
+    "service": "sanction-orchestrator",
+    "action": "ROUTING_DECIDED",
+    "stage": "ROUTING",
+    "outcome": "SUCCESS",
+    "actor": {
+      "type": "SYSTEM",
+      "id": "sanction-orchestrator"
+    },
+    "summary": "AI cleared (score 0.15, no floors); route AUTO_CLEARED -> RELEASED",
+    "payload_hash": "sha256:<hash of the full details payload>",
+    "details": {
+      "alert_score": 0.15,
+      "floors": [],
+      "from_state": "AI_REVIEW",
+      "to_state": "RELEASED"
+    },
+    "occurred_at": "2026-10-17T17:52:53.150Z"
+  }
+}
