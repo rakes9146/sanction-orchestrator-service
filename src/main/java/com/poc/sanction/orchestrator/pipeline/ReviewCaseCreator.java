@@ -90,7 +90,8 @@ public class ReviewCaseCreator {
                         : aiPayload.path("alert_score").asDouble(),
                 aiEventId == null ? null : "ai.review.result event " + aiEventId,
                 aiPayload == null || aiPayload.path("case_pack").isNull() ? null : aiPayload.path("case_pack"),
-                hits(screeningPayload), clock.instant().plus(Duration.ofHours(props.routing().l3DueHours())).toString());
+                hits(screeningPayload), clock.instant().plus(Duration.ofHours(props.routing().l3DueHours())).toString(),
+                aiPayload == null || !aiPayload.path("ai_level_reached").isString() ? null : aiPayload.path("ai_level_reached").asString());
         var event = events.create(Topics.REVIEW_REQUESTED, "ReviewRequested", payment.paymentId(),
                 payment.requestId(), causationId, payment.traceparent(), payload, false);
         Ctx ctx = new Ctx(payment.requestId(), payment.paymentId(), event.eventId(), payment.traceparent());

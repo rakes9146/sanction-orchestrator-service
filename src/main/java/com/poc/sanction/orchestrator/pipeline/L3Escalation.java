@@ -63,14 +63,23 @@ public class L3Escalation {
                                 nullable(t.getT2()), causationId, t.getT3().isEmpty() ? null : t.getT3())));
     }
 
-    /** G-10: the payment was released, but a QA case is queued for a human to check the AI clear (does not hold it). */
+    /**
+     * The payment was released by the AI, but a QA case is queued so a human validates the AI clear (it does not hold the payment).
+     * Every AI clear gets one when orchestrator.routing.track-all-ai-clears is true (default), else only the AI's G-10 sample.
+     */
     public Mono<Void> queueQaCase(PaymentRequest released, List<String> floors, String causationId) {
         String id = ReviewCaseCreator.newCaseId(clock);
         return Mono.zip(payload(StageResultRepository.SCREENING, released.requestId()),
                         payload(StageResultRepository.AI, released.requestId()), aiEventId(released.requestId()))
                 .flatMap(t -> cases.request(released, id, "QA", floors,
-                        new Reason("G-10", "10% QA sample of AI clears; the payment has been released"),
+                        new Reason("AI_CLEARED", "Cleared by AI " + aiLevelText(t.getT2())
+                                + "; the payment has been released and this record is here for a human to validate"),
                         nullable(t.getT1()), nullable(t.getT2()), causationId, t.getT3().isEmpty() ? null : t.getT3()));
+    }
+
+    private static String aiLevelText(JsonNode ai) {
+        String level = ai == null ? "" : ai.path("ai_level_reached").asString("");
+        return level.isEmpty() ? "" : level + " (" + ("L1".equals(level) ? "on the score alone" : "after the L2 reasoning pass") + ")";
     }
 
     private Mono<JsonNode> payload(String collection, String requestId) {

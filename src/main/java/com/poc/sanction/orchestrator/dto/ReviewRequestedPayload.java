@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.Map;
 import tools.jackson.databind.JsonNode;
 
-/** Payload of review.requested.v1 (sample 09). {@code tier} is L3, or QA for a sampled AI clear (payment not held). */
+/**
+ * Payload of review.requested.v1 (sample 09). {@code tier} is L3, or QA for an AI clear to be validated (payment not held).
+ * {@code aiLevel} is the AI level that produced the result (L1 = cleared on the score alone, L2 = cleared after the L2 pass); null when no AI result.
+ */
 @JsonInclude(JsonInclude.Include.ALWAYS)
 public record ReviewRequestedPayload(
         String caseId,
@@ -24,7 +27,8 @@ public record ReviewRequestedPayload(
         String aiSummaryRef,
         JsonNode casePack,
         List<JsonNode> hits,
-        String dueAt) {
+        String dueAt,
+        String aiLevel) {
 
     public record Reason(String code, String text) {
     }

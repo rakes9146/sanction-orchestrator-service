@@ -21,8 +21,12 @@ import org.junit.jupiter.api.Test;
 class RoutingDeciderTest {
 
     static OrchestratorProperties props(boolean l2MayClear) {
+        return props(l2MayClear, false);
+    }
+
+    static OrchestratorProperties props(boolean l2MayClear, boolean trackAllAiClears) {
         return new OrchestratorProperties(new Kafka("x", "PLAINTEXT"), new Retry(3, 500),
-                new Timeouts(2000, 45000, true), new Routing(l2MayClear, 5, 24), new Ai(true),
+                new Timeouts(2000, 45000, true), new Routing(l2MayClear, 5, 24, trackAllAiClears), new Ai(true),
                 new Status("ALL_TRANSITIONS"), new Screening(150), 1, 100);
     }
 
@@ -50,6 +54,24 @@ class RoutingDeciderTest {
         Decision d = decider.decide(ai("AUTO_CLEARED", Set.of(), Set.of(), false, false, true));
         assertThat(d.route()).isEqualTo(Route.RELEASE);
         assertThat(d.qaCase()).isTrue();
+    }
+
+    @Test
+    void trackAllAiClears_everyAiReleaseGetsAQaCase_evenWithoutTheAiSample() throws IOException {
+        RoutingDecider all = new RoutingDecider(new FloorEvaluator(), props(true, true));
+        Decision r3 = all.decide(ai("AUTO_CLEARED", Set.of(), Set.of(), false, false, false));
+        assertThat(r3.route()).isEqualTo(Route.RELEASE);
+        assertThat(r3.qaCase()).isTrue();
+        Decision r5 = all.decide(ai("AUTO_CLEARED", Set.of(), Set.of("G-11"), false, true, false));    // floor L2, cleared by the AI L2 gate
+        assertThat(r5.rule()).isEqualTo("R5-CLEAR");
+        assertThat(r5.qaCase()).isTrue();
+    }
+
+    @Test
+    void trackAllAiClears_neverCreatesAQaCaseForAPaymentThatGoesToL3() throws IOException {
+        RoutingDecider all = new RoutingDecider(new FloorEvaluator(), props(false, true));
+        assertThat(all.decide(ai("L3", Set.of(), Set.of(), false, false, false)).qaCase()).isFalse();
+        assertThat(all.decide(ai("AUTO_CLEARED", Set.of("G-01"), Set.of(), false, false, false)).qaCase()).isFalse();
     }
 
     @Test
