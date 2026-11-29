@@ -116,7 +116,8 @@ public class PaymentTransitions {
         PaymentStatusPayload payload = new PaymentStatusPayload(now.txnRef(), now.sourceSystem(), now.state().name(),
                 previous == null ? null : previous.name(), now.state().isTerminal(), now.disposition(),
                 now.reasonCode(), now.screeningOutcome(), now.reviewTier(), now.aiLevel(), now.paymentVersion(),
-                now.caseId(), now.appliedDecisionId());
+                now.caseId(), now.appliedDecisionId(), now.format(), PaymentSummary.amount(now.parsedMessage()),
+                PaymentSummary.parties(now.parsedMessage()));
         return outbox.enqueue(events.create(Topics.PAYMENT_STATUS, "PaymentStatusChanged", now.paymentId(),
                 now.requestId(), causationId, now.traceparent(), payload, false));
     }
