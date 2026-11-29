@@ -41,6 +41,11 @@ public class RoutingDecider {
         this.props = props;
     }
 
+    /** An AI release gets a QA case (the payment is still released) when every clear is tracked, or when the AI service sampled it. */
+    private boolean validateClear(Input in) {
+        return props.routing().trackAllAiClears() || in.qaSample();
+    }
+
     public Decision decide(Input in) {
         Set<String> floors = new LinkedHashSet<>(in.floorsSoFar());
         floors.addAll(in.aiFloors());
@@ -57,7 +62,7 @@ public class RoutingDecider {
         boolean autoCleared = "AUTO_CLEARED".equals(in.proposedRoute());
         // rule 3: AI cleared and nothing raised a floor
         if (autoCleared && floors.isEmpty()) {
-            return new Decision(Route.RELEASE, "R3", floors, "AI cleared, no floors", in.qaSample());
+            return new Decision(Route.RELEASE, "R3", floors, "AI cleared, no floors", validateClear(in));
         }
         // rule 4: AI says L3, or any floor needs a human
         if (!autoCleared || FloorEvaluator.L3.equals(floorEvaluator.highestLevel(floors))) {
@@ -66,7 +71,7 @@ public class RoutingDecider {
         }
         // rule 5: floors need AI L2 only; the switch says whether AI L2 may clear it
         if (props.routing().aiL2MayClearFloorL2() && in.clearAllowed()) {
-            return new Decision(Route.RELEASE, "R5-CLEAR", floors, "floor L2 cleared by AI gate", in.qaSample());
+            return new Decision(Route.RELEASE, "R5-CLEAR", floors, "floor L2 cleared by AI gate", validateClear(in));
         }
         return new Decision(Route.L3, "R5-L3", floors, "floor L2 and AI L2 may not clear it: " + floors, false);
     }

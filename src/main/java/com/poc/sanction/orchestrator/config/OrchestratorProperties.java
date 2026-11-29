@@ -29,8 +29,10 @@ public record OrchestratorProperties(
      * @param aiL2MayClearFloorL2 when false (default, policy SCP-8.1 / 8.2 unresolved) a floor-L2 payment goes to L3
      * @param rfiDays             business days before an RFI_PENDING payment returns to L3
      * @param l3DueHours          hours until an L3 case is due (due_at on review.requested)
+     * @param trackAllAiClears    true (default): every payment the AI releases (L1 or L2) also gets a QA case so a human can validate it;
+     *                            false: only the sample the AI service picks (floor G-10)
      */
-    public record Routing(boolean aiL2MayClearFloorL2, int rfiDays, int l3DueHours) {
+    public record Routing(boolean aiL2MayClearFloorL2, int rfiDays, int l3DueHours, boolean trackAllAiClears) {
     }
 
     /** @param enabled false is the AI kill switch (floor G-08) */

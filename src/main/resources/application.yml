@@ -25,6 +25,7 @@ orchestrator:
     ai-l2-may-clear-floor-l2: ${AI_L2_MAY_CLEAR_FLOOR_L2:false}   # policy SCP-8.1 / 8.2 unresolved
     rfi-days: ${RFI_DAYS:5}
     l3-due-hours: ${L3_DUE_HOURS:24}
+    track-all-ai-clears: ${TRACK_ALL_AI_CLEARS:true}              # every AI release gets a QA case for human validation; false = only the AI's sample (G-10)
   ai:
     enabled: ${AI_ENABLED:true}                                  # false = kill switch (floor G-08)
   status:
