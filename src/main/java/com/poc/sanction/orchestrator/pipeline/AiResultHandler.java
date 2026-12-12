@@ -92,7 +92,8 @@ public class AiResultHandler implements EventHandler {
         Input input = new Input(null, p.path("status").asString(""), p.path("proposed_route").asString(""),
                 new LinkedHashSet<>(request.floors()), aiFloors,
                 request.securityEvent() || p.path("security_event").asBoolean(false),
-                p.path("l2").path("gate").path("clear_allowed").asBoolean(false), p.path("qa_sample").asBoolean(false));
+                p.path("l2").path("gate").path("clear_allowed").asBoolean(false), p.path("qa_sample").asBoolean(false),
+                p.path("ai_level_reached").asString(null));
         Decision decision = decider.decide(input);
         Mono<Void> received = audit.record(ctx, "AI_RESULT_RECEIVED", "AI", "SUCCESS",
                 "AI " + p.path("status").asString("?") + ", route " + p.path("proposed_route").asString("?"),
@@ -113,7 +114,7 @@ public class AiResultHandler implements EventHandler {
         }
         Ctx ctx = new Ctx(request.requestId(), request.paymentId(), causationId, request.traceparent());
         Input input = new Input(trigger, null, null, new LinkedHashSet<>(request.floors()), Set.of(),
-                request.securityEvent(), false, false);
+                request.securityEvent(), false, false, null);
         return apply(request, decider.decide(input), input, causationId, ctx, null, 0);
     }
 

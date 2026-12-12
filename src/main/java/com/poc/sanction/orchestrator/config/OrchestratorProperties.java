@@ -1,5 +1,6 @@
 package com.poc.sanction.orchestrator.config;
 
+import java.util.Set;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /** All tunables (service skill section 11). Every value can be overridden by an environment variable. */
@@ -32,7 +33,8 @@ public record OrchestratorProperties(
      * @param trackAllAiClears    true (default): every payment the AI releases (L1 or L2) also gets a QA case so a human can validate it;
      *                            false: only the sample the AI service picks (floor G-10)
      */
-    public record Routing(boolean aiL2MayClearFloorL2, int rfiDays, int l3DueHours, boolean trackAllAiClears) {
+    public record Routing(boolean aiL2MayClearFloorL2, int rfiDays, int l3DueHours, boolean trackAllAiClears,
+                          Set<String> releaseLevels) {
     }
 
     /** @param enabled false is the AI kill switch (floor G-08) */

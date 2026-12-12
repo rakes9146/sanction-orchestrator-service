@@ -10,5 +10,6 @@ floors:
   G-08: { min_level: L3, triggers: [AI_KILL_SWITCH] }
   G-09: { min_level: L3, triggers: [LOCATION_LABEL_CONFLICT] }
   G-11: { min_level: L2, triggers: [S2-R05, S2-R07, S2-R08, L1-06-DUAL-USE] }
+  G-12: { min_level: L3, triggers: [HITS_TRUNCATED] }
 qa: { floor: G-10, percent: 10, holds_payment: false }
 levels: { L2: "AI L2 must run; AI may not auto-clear unless routing.ai-l2-may-clear-floor-l2", L3: "human officer" }

@@ -26,7 +26,7 @@ class RoutingDeciderTest {
 
     static OrchestratorProperties props(boolean l2MayClear, boolean trackAllAiClears) {
         return new OrchestratorProperties(new Kafka("x", "PLAINTEXT"), new Retry(3, 500),
-                new Timeouts(2000, 45000, true), new Routing(l2MayClear, 5, 24, trackAllAiClears), new Ai(true),
+                new Timeouts(2000, 45000, true), new Routing(l2MayClear, 5, 24, trackAllAiClears, l2MayClear ? Set.of("L1", "L2") : Set.of("L1")), new Ai(true),
                 new Status("ALL_TRANSITIONS"), new Screening(150), 1, 100);
     }
 
@@ -38,7 +38,7 @@ class RoutingDeciderTest {
 
     private static Input ai(String route, Set<String> screeningFloors, Set<String> aiFloors, boolean security,
                             boolean clearAllowed, boolean qa) {
-        return new Input(null, "COMPLETED", route, screeningFloors, aiFloors, security, clearAllowed, qa);
+        return new Input(null, "COMPLETED", route, screeningFloors, aiFloors, security, clearAllowed, qa, "L1");
     }
 
     @Test
@@ -119,7 +119,7 @@ class RoutingDeciderTest {
 
     @Test
     void rule2_failedAiResultGoesToL3WithG07() {
-        Decision d = decider.decide(new Input(null, "FAILED", null, Set.of(), Set.of(), false, false, false));
+        Decision d = decider.decide(new Input(null, "FAILED", null, Set.of(), Set.of(), false, false, false, null));
         assertThat(d.route()).isEqualTo(Route.L3);
         assertThat(d.rule()).isEqualTo("R2");
         assertThat(d.floors()).contains("G-07");
@@ -127,11 +127,27 @@ class RoutingDeciderTest {
 
     @Test
     void rule2_timeoutAndKillSwitch() {
-        Decision timeout = decider.decide(new Input("AI_TIMEOUT", null, null, Set.of(), Set.of(), false, false, false));
+        Decision timeout = decider.decide(new Input("AI_TIMEOUT", null, null, Set.of(), Set.of(), false, false, false, null));
         assertThat(timeout.floors()).contains("G-07");
-        Decision kill = decider.decide(new Input("AI_KILL_SWITCH", null, null, Set.of(), Set.of(), false, false, false));
+        Decision kill = decider.decide(new Input("AI_KILL_SWITCH", null, null, Set.of(), Set.of(), false, false, false, null));
         assertThat(kill.floors()).contains("G-08");
         assertThat(kill.route()).isEqualTo(Route.L3);
+    }
+
+    @Test
+    void onlyAConfiguredAiLevelMayRelease() {
+        for (String level : new String[] {"L2", null}) {
+            Decision d = decider.decide(new Input(null, "COMPLETED", "AUTO_CLEARED", Set.of(), Set.of(), false, true,
+                    false, level));
+            assertThat(d.route()).isEqualTo(Route.L3);
+            assertThat(d.rule()).isEqualTo("R4-LEVEL");
+        }
+    }
+
+    @Test
+    void hitsLeftOutByScreeningNeedAHuman() {
+        Decision d = decider.decide(ai("AUTO_CLEARED", Set.of("G-12"), Set.of(), false, true, false));
+        assertThat(d.route()).isEqualTo(Route.L3);
     }
 
     @Test
