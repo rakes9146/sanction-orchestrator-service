@@ -131,7 +131,7 @@ class OrchestratorFlowIT {
 
         assertThat(request.json().path("screening_request_id").asString()).startsWith("req_");
         assertThat(request.json().path("payload").path("request_kind").asString()).isEqualTo("INITIAL");
-        assertThat(request.json().path("payload").path("timeout_ms").asInt()).isEqualTo(150);
+        assertThat(request.json().path("payload").path("timeout_ms").asInt()).isEqualTo(1000);
         assertThat(request.json().path("payload").path("parsed_message").path("parties").size()).isEqualTo(2);
         assertThat(request.headers()).containsKeys("x-request-id", "x-payment-id", "traceparent", "x-attempt",
                 "event_type", "content-type", "x-synthetic").containsEntry("x-attempt", "1");

@@ -41,7 +41,17 @@ public class ReviewCaseCreator {
             Map.entry("G-07", "Screening incomplete or AI unavailable / timed out"),
             Map.entry("G-08", "AI kill switch is on"),
             Map.entry("G-09", "Location label conflict reported by the AI"),
-            Map.entry("G-11", "Name in text, vessel / port marker or goods keyword (S2-R05 / R07 / R08)"));
+            Map.entry("G-11", "Name in text, vessel / port marker or goods keyword (S2-R05 / R07 / R08)"),
+            Map.entry("G-12", "More listed parties matched than screening reports; not all were reviewed"));
+
+    /** Hit values the review desk shows; list_* and listed_name identify the OFAC / UN record. */
+    private static final List<String> HIT_FIELDS = List.of("rule_id", "field_path", "matched_text",
+            "watchlist_entry_id", "list_source", "list_reference", "listed_name", "listed_name_kind");
+    private static final String LIST_ENTRY = "list_entry";
+    private static final String PRIMARY_NAME = "name";
+    private static final String PROGRAMS = "programs";
+    private static final String LIST_PRIMARY_NAME = "list_primary_name";
+    private static final String SIMILARITY = "similarity";
 
     private final EventFactory events;
     private final OutboxRepository outbox;
@@ -129,10 +139,15 @@ public class ReviewCaseCreator {
         }
         for (JsonNode h : screeningPayload.path("hits")) {
             var n = mapper.createObjectNode();
-            n.put("rule_id", h.path("rule_id").asString(null));
-            n.put("field_path", h.path("field_path").asString(null));
-            n.put("matched_text", h.path("matched_text").asString(null));
-            n.put("watchlist_entry_id", h.path("watchlist_entry_id").asString(null));
+            HIT_FIELDS.forEach(field -> n.put(field, h.path(field).asString(null)));
+            if (h.path(SIMILARITY).isNumber()) {
+                n.put(SIMILARITY, h.path(SIMILARITY).asDouble());
+            }
+            JsonNode entry = h.path(LIST_ENTRY);
+            n.put(LIST_PRIMARY_NAME, entry.path(PRIMARY_NAME).asString(null));
+            if (entry.path(PROGRAMS).isArray()) {
+                n.set(PROGRAMS, entry.path(PROGRAMS));
+            }
             out.add(n);
         }
         return out;
